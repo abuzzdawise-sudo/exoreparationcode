@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant de Prix Réutilisable</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --success-color: #28a745;
+            --text-dark: #333;
+            --bg-card: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            padding: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* Styles du composant */
+        .pricing-card {
+            width: 300px;
+            background-color: var(--bg-card);
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .pricing-card .price {
+            font-size: 28px;
+            color: var(--success-color);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .btn-trial {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-trial:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pricing-container" style="display: flex; gap: 20px;"></div>
+
+    <script>
+        /**
+         * Génère dynamiquement une carte de prix
+         */
+        function createPricingCard(title, price, features) {
+            const container = document.getElementById('pricing-container');
+
+            const card = document.createElement('div');
+            card.className = 'pricing-card';
+
+            card.innerHTML = `
+                <h2>${title}</h2>
+                <p class="price">${price}</p>
+                <ul class="features-list">
+                    ${features.map(f => `<li>✓ ${f}</li>`).join('')}
+                </ul>
+                <button class="btn-trial" onclick="alert('Trial started for: ${title}')">
+                    Start Trial
+                </button>
+            `;
+
+            container.appendChild(card);
+        }
+
+        // Utilisation du composant réutilisable
+        createPricingCard("Basic Plan", "$9.99 /month", ["1 GB Storage", "Basic Support", "Core Features"]);
+        createPricingCard("Pro Plan", "$29.99 /month", ["50 GB Storage", "Priority Support", "All Features"]);
+        createPricingCard("Enterprise", "Custom", ["Unlimited Storage", "24/7 Support", "Dedicated Manager"]);
+    </script>
+</body>
+</html>
